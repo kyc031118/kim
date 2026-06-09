@@ -1,0 +1,10 @@
+# ByteTrack — express checkout 튜닝
+# 학습 도메인 갭으로 confidence가 낮으므로 임계값을 낮춤
+
+tracker_type: bytetrack
+track_high_thresh: 0.10  # 0.25 → 0.10: 낮은 conf도 1단계 매칭
+track_low_thresh:  0.05  # 0.10 → 0.05: 매우 낮은 conf도 2단계 매칭
+new_track_thresh:  0.10  # 0.25 → 0.10: 새 트랙 생성 허용 임계값
+track_buffer:      60    # 30  → 60 : 2초간 트랙 유지 (잠깐 가려져도 ID 유지)
+match_thresh:      0.8
+fuse_score:        True
